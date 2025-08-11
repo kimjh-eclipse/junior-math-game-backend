@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(django-admin startproject:*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(mkdir:*)",
+      "Bash(git clone:*)",
+      "Bash(powershell:*)",
+      "Bash(where python)",
+      "Bash(winget install:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": []
+  }
+}

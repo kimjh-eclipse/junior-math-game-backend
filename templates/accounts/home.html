@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>어린이 수학 게임</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .header {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .auth-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .google-btn {
+            background-color: #db4437;
+        }
+        .google-btn:hover {
+            background-color: #c23321;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎲 어린이 수학 게임 🎲</h1>
+        <p>재미있게 수학을 배워요!</p>
+    </div>
+
+    <div class="auth-section">
+        {% if user.is_authenticated %}
+            <h2>환영합니다, {{ user.name }}님!</h2>
+            <p>수학 게임을 시작할 준비가 되었어요!</p>
+            <a href="{% url 'accounts:dashboard' %}" class="btn">게임 시작하기</a>
+            <a href="{% url 'account_logout' %}" class="btn">로그아웃</a>
+        {% else %}
+            <h2>로그인하고 게임을 시작하세요!</h2>
+            <p>구글 계정으로 간편하게 로그인할 수 있어요.</p>
+            <a href="{% url 'socialaccount_signup' 'google' %}" class="btn google-btn">구글로 로그인</a>
+            <br>
+            <a href="{% url 'account_login' %}" class="btn">일반 로그인</a>
+            <a href="{% url 'account_signup' %}" class="btn">회원가입</a>
+        {% endif %}
+    </div>
+</body>
+</html>
